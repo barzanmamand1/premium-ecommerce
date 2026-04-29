@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteShop - Premium Consumer Products</title>
+    <meta name="description" content="Discover premium consumer products at EliteShop. High-quality electronics, fashion, and lifestyle items with exceptional customer service and fast delivery.">
+    <meta property="og:title" content="EliteShop - Premium Consumer Products">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0f1c;
+            --surface: #1a2332;
+            --card: #243044;
+            --border: rgba(255,255,255,0.08);
+            --border-hover: rgba(255,255,255,0.16);
+            --text: #ffffff;
+            --muted: #94a3b8;
+            --accent: #f97316;
+            --accent2: #1e3a8a;
+            --glow: rgba(249,115,22,0.3);
+            --radius: 16px;
+            --gradient: linear-gradient(135deg, var(--accent), var(--accent2));
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Navigation */
+        .navbar { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 20px 0; transition: all 0.3s ease; }
+        .navbar.scrolled { backdrop-filter: blur(20px); background: rgba(10,15,28,0.9); border-bottom: 1px solid var(--border); padding: 15px 0; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; list-style: none; gap: 40px; }
+        .nav-links a { color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.3s ease; }
+        .nav-links a:hover { color: var(--accent); }
+        .nav-cta { background: var(--gradient); color: white; padding: 12px 24px; border-radius: var(--radius); text-decoration: none; font-weight: 600; transition: transform 0.3s ease; box-shadow: 0 4px 20px var(--glow); }
+        .nav-cta:hover { transform: scale(1.03); }
+        .hamburger { display: none; flex-direction: column; cursor: pointer; }
+        .hamburger span { width: 25px; height: 3px; background: var(--text); margin: 3px 0; transition: 0.3s; border-radius: 2px; }
+        
+        /* Hero Section */
+        .hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .orb { position: absolute; border-radius: 50%; filter: blur(40px); animation: float 8s ease-in-out infinite; }
+        .orb1 { width: 300px; height: 300px; background: radial-gradient(circle, var(--accent), transparent); top: 20%; left: 10%; animation-delay: 0s; }
+        .orb2 { width: 200px; height: 200px; background: radial-gradient(circle, var(--accent2), transparent); top: 60%; right: 20%; animation-delay: -2s; }
+        .orb3 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(249,115,22,0.3), transparent); bottom: 10%; left: 60%; animation-delay: -4s; }
+        @keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(180deg); } }
+        .hero-content { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .hero-text h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(52px, 8vw, 96px); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; background: linear-gradient(135deg, var(--text), var(--muted)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 24px; }
+        .hero-text p { font-size: 20px; color: var(--muted); margin-bottom: 40px; max-width: 480px; }
+        .hero-ctas { display: flex; gap: 20px; flex-wrap: wrap; }
+        .btn-primary { background: var(--gradient); color: white; padding: 16px 32px; border-radius: var(--radius); text-decoration: none; font-weight: 600; font-size: 16px; transition: all 0.3s ease; box-shadow: 0 8px 32px var(--glow); display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary:hover { transform: scale(1.03); box-shadow: 0 12px 48px var(--glow); }
+        .btn-secondary { border: 2px solid var(--border); color: var(--text); padding: 14px 32px; border-radius: var(--radius); text-decoration: none; font-weight: 600; font-size: 16px; transition: all 0.3s ease; }
+        .btn-secondary:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .hero-mockup { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; backdrop-filter: blur(12px); }
+        .mockup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .mockup-item { aspect-ratio: 1; background: var(--gradient); border-radius: 8px; position: relative; overflow: hidden; }
+        .mockup-item::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60%; height: 60%; background: rgba(255,255,255,0.2); border-radius: 50%; }
+        .social-proof { margin-top: 60px; display: flex; align-items: center; gap: 24px; }
+        .avatars { display: flex; margin-right: 16px; }
+        .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; margin-left: -8px; border: 2px solid var(--bg); }
+        .rating { color: var(--accent); font-size: 18px; margin-right: 8px; }
+        
+        /* Stats Section */
+        .stats { padding: 120px 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center; }
+        .stat-item { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px 24px; backdrop-filter: blur(12px); transition: all 0.3s ease; }
+        .stat-item:hover { transform: translateY(-6px); border-color: var(--border-hover); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .stat-number { font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+        .stat-label { color: var(--muted); font-weight: 500; }
+        
+        /* Products Section */
+        .products { padding: 120px 0; }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 6vw, 64px); font-weight: 700; margin-bottom: 20px; background: linear-gradient(135deg, var(--text), var(--muted)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .section-subtitle { font-size: 20px; color: var(--muted); max-width: 600px; margin: 0 auto; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+        .product-card { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; backdrop-filter: blur(12px); transition: all 0.3s ease; text-decoration: none; color: inherit; }
+        .product-card:hover { transform: translateY(-6px); border-color: var(--border-hover); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .product-image { aspect-ratio: 4/3; background: var(--gradient); border-radius: 12px; margin-bottom: 20px; position: relative; overflow: hidden; }
+        .product-image::after { content: '🛍️'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 48px; }
+        .product-title { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <nav class="container">
+            <div class="nav-content">
+                <div class="logo">EliteShop</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a href="#get-started" class="nav-cta">Get Started</a>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-bg">
+                <div class="orb orb1"></div>
+                <div class="orb orb2"></div>
+                <div class="orb orb3"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Premium Consumer Products</h1>
+                        <p>Discover an exceptional collection of premium consumer products designed to elevate your lifestyle. Quality, innovation, and style combined.</p>
+                        <div class="hero-ctas">
+                            <a href="#products" class="btn-primary">Shop Now</a>
+                            <a href="#about" class="btn-secondary">Learn More</a>
+                        </div>
+                        <div class="social-proof">
+                            <div class="avatars">
+                                <div class="avatar">J</div>
+                                <div class="avatar">M</div>
+                                <div class="avatar">S</div>
+                                <div class="avatar">A</div>
+                            </div>
+                            <div>
+                                <div class="rating">★★★★★</div>
+                                <div class="text">Trusted by 10,000+ customers</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-mockup">
+                        <div class="mockup-grid">
+                            <div class="mockup-item"></div>
+                            <div class="mockup-item"></div>
+                            <div class="mockup-item"></div>
+                            <div class="mockup-item"></div>
+                            <div class="mockup-item"></div>
+                            <div class="mockup-item"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Happy Customers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Premium Products</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">99%</div>
+                        <div class="stat-label">Satisfaction Rate</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="products" id="products">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Featured Products</h2>
+                    <p class="section-subtitle">Explore our carefully curated selection of premium consumer products</p>
+                </div>
+                <div class="product-grid">
+                    <a href="#" class="product-card">
+                        <div class="product-image"></div>
+                        <h3 class="product-title">Premium Electronics</h3>
+                        <p class="product-description">Latest technology gadgets and electronics</p>
+                        <div class="product-price">From $199</div>
+                    </a>
+                    <a href="#" class="product-card">
+                        <div class="product-image"></div>
+                        <h3 class="product-title">Fashion & Style</h3>
+                        <p class="product-description">Trendy fashion items and accessories</p>
+                        <div class="product-price">From $89</div>
+                    </a>
+                    <a href="#" class="product-card">
+                        <div class="product-image"></div>
+                        <h3 class="product-title">Home & Living</h3>
+                        <p class="product-description">Premium home decor and lifestyle products</p>
+                        <div class="product-price">From $149</div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">EliteShop</div>
+                    <p>Premium consumer products for modern living</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>Email: info@eliteshop.com</p>
+                    <p>Phone: (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EliteShop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+<script>
+(function(){
+  try {
+    fetch('http://localhost:3000/api/track', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      mode: 'cors',
+      body: JSON.stringify({
+        projectId: 'cmokfcogd0004ltnam4confj1',
+        referrer: document.referrer || '',
+        userAgent: navigator.userAgent
+      })
+    }).catch(function(){});
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>
